@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AskAomiButton, AskAomiProvider } from "@/components/ask-aomi";
 
 const USE_CASES = [
   {
@@ -27,16 +28,20 @@ const STEPS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-full bg-background text-foreground">
+    <AskAomiProvider>
+      <div className="min-h-full bg-background text-foreground">
       <header className="border-b border-border">
-        <div className="mx-auto flex w-full max-w-[88rem] items-center justify-between px-4 py-3 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[88rem] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5" aria-label="UnderScope home">
             <BrandMark />
             <span className="block text-[13px] font-semibold uppercase tracking-[0.16em]">UnderScope</span>
           </Link>
-          <Link href="/explore" className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
-            Explore desk →
-          </Link>
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <AskAomiButton />
+            <Link href="/explore" className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground">
+              Explore desk →
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -52,9 +57,12 @@ export default function HomePage() {
             </p>
           </div>
 
-          <Link href="/explore" className="mt-9 inline-flex h-12 items-center justify-center border border-foreground bg-foreground px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground">
-            Explore the desk →
-          </Link>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link href="/explore" className="inline-flex h-12 items-center justify-center border border-foreground bg-foreground px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground">
+              Explore the desk →
+            </Link>
+            <AskAomiButton variant="hero" />
+          </div>
         </section>
 
         <section className="border-y border-border">
@@ -110,7 +118,8 @@ export default function HomePage() {
           <span>Investigate the underlying asset, issuer and tokenized representation.</span>
         </div>
       </footer>
-    </div>
+      </div>
+    </AskAomiProvider>
   );
 }
 

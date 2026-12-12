@@ -78,7 +78,17 @@ CMC_API_KEY=your_key_here
 | `CMC_API_KEY` | Yes for live CMC data |
 | Database | No |
 | Authentication | No |
-| AI model | No |
+| Aomi | No. Guest chat works with the three `NEXT_PUBLIC_AOMI_*` values empty |
+
+Optional Aomi configuration, all empty by default:
+
+```env
+NEXT_PUBLIC_AOMI_BASE_URL=
+NEXT_PUBLIC_AOMI_AGENT=
+NEXT_PUBLIC_AOMI_API_KEY=
+```
+
+Empty values use public guest mode against `https://aomi.chat` and `aomi/main`. No API key and no wallet are required to start. A wallet connects in the Aomi sidebar only when a transaction needs a signature. Set `NEXT_PUBLIC_AOMI_AGENT` to `publisher/name` for your own public agent, and set `NEXT_PUBLIC_AOMI_API_KEY` only for a private agent.
 
 Without an API key, the app runs against checked-in fixture responses. To force fixture mode even when a key is present:
 
@@ -170,6 +180,7 @@ The service layer is designed to avoid unnecessary CMC calls:
 - Tailwind CSS
 - shadcn/ui
 - CoinMarketCap API
+- Aomi widget (`@aomi-labs/widget`) for on-chain questions from the desk
 
 The interface uses a dense research-terminal visual language rather than a conventional crypto dashboard: near-black charcoal surfaces, neutral borders, signal green for live/active states, DM Sans for interface text, and JetBrains Mono for data.
 

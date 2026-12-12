@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { AskAomiBanner } from "@/components/ask-aomi";
 import { WatchlistButton } from "@/components/watchlist-button";
 import {
   ActionLink,
@@ -64,6 +65,7 @@ export function MarketDeskView({ data }: { data: ScreenerResult }) {
 
   return (
     <div className="flex flex-col gap-4">
+      <AskAomiBanner />
       <MarketSummary
         universe={universe}
         categories={categories}

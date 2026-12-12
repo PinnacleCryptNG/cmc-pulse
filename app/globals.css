@@ -154,3 +154,7 @@
     outline-offset: 2px;
   }
 }
+
+.ask-aomi .aui-thread-welcome-suggestions {
+  display: none;
+}
